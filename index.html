@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пись.vo 🎄</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #07182e, #163c55);
+            font-family: Georgia, serif;
+            color: #263b40;
+            overflow: hidden;
+        }
+
+        .letter {
+            background: #fffaf0;
+            width: 80%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px #0006;
+            text-align: center;
+            animation: appear 1.5s ease;
+        }
+
+        h1 {
+            color: #a52e38;
+            font-size: 30px;
+        }
+
+        p {
+            font-size: 19px;
+            line-height: 1.7;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .snow {
+            position: fixed;
+            top: -10px;
+            color: white;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="letter">
+        <div>❄️ 🤖 ❄️</div>
+
+        <h1>Дорогой Дед Мороз!</h1>
+
+        <p>
+            На Новый год я бы хотела набор
+            для самостоятельного изучения
+            электроники и сборки электрических схем.
+        </p>
+
+        <div class="signature">
+            С Новым годом! 
+        </div>
+    </div>
+
+    <script>
+        for (let i = 0; i < 50; i++) {
+            let snow = document.createElement("div");
+
+            snow.className = "snow";
+            snow.innerHTML = "❄";
+
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.animationDuration = (3 + Math.random() * 7) + "s";
+            snow.style.animationDelay = Math.random() * 5 + "s";
+            snow.style.fontSize = (8 + Math.random() * 15) + "px";
+
+            document.body.appendChild(snow);
+        }
+    </script>
+
+</body>
+</html>
